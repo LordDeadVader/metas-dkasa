@@ -1,0 +1,17 @@
+node_modules
+dist
+dev-dist
+*.local
+.env
+.env.*
+!.env.example
+coverage
+.DS_Store
+Thumbs.db
+# Seeds com dados pessoais (e-mails da allowlist) — nunca vão para o repositório público
+supabase/seed.local.sql
+supabase/.temp
+supabase/.branches
+
+# Configurações locais do Claude Code
+.claude/settings.local.json

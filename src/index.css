@@ -1,0 +1,177 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Cores do tema. --brand-* vêm de src/config/brand.ts (aplicadas em runtime por applyBrand). */
+:root {
+  --brand-primary: #10b981;
+  --brand-secondary: #6366f1;
+  --brand-font: 'Inter Variable', system-ui, sans-serif;
+
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --danger: #dc2626;
+  --warning: #b45309;
+  --success: #047857;
+}
+.dark {
+  --bg: #0b1120;
+  --surface: #111a2e;
+  --surface-2: #18233b;
+  --border: #24314d;
+  --text: #e8eefc;
+  --muted: #9aa8c4;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --success: #34d399;
+}
+
+@theme inline {
+  --color-primary: var(--brand-primary);
+  --color-secondary: var(--brand-secondary);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --font-sans: var(--brand-font);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--brand-font);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+}
+/* evita zoom automático no iOS ao focar inputs */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-in {
+  animation: fade-up 0.28s ease-out both;
+}
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.animate-pop {
+  animation: pop 0.25s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Markdown das análises de IA */
+.prose-ai h1,
+.prose-ai h2,
+.prose-ai h3 {
+  font-weight: 700;
+  margin: 1rem 0 0.5rem;
+}
+.prose-ai h1 {
+  font-size: 1.2rem;
+}
+.prose-ai h2 {
+  font-size: 1.1rem;
+}
+.prose-ai h3 {
+  font-size: 1rem;
+}
+.prose-ai p {
+  margin: 0.5rem 0;
+  line-height: 1.6;
+}
+.prose-ai ul,
+.prose-ai ol {
+  margin: 0.5rem 0 0.5rem 1.25rem;
+}
+.prose-ai ul {
+  list-style: disc;
+}
+.prose-ai ol {
+  list-style: decimal;
+}
+.prose-ai li {
+  margin: 0.2rem 0;
+}
+.prose-ai table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin: 0.75rem 0;
+  display: block;
+  overflow-x: auto;
+}
+.prose-ai th,
+.prose-ai td {
+  border: 1px solid var(--border);
+  padding: 0.35rem 0.5rem;
+  text-align: left;
+}
+.prose-ai th {
+  background: var(--surface-2);
+}
+.prose-ai code {
+  background: var(--surface-2);
+  padding: 0 0.25rem;
+  border-radius: 4px;
+}

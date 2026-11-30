@@ -1,0 +1,14 @@
+# Configuração mínima para a CLI do Supabase (supabase link / db push / functions deploy).
+project_id = "metas-dkasa"
+
+[functions.analyze]
+verify_jwt = true
+
+[auth]
+site_url = "https://lorddeadvader.github.io/metas-dkasa/"
+additional_redirect_urls = ["http://localhost:5173/metas-dkasa/"]
+
+[auth.email]
+enable_signup = true
+otp_length = 6
+otp_expiry = 3600
