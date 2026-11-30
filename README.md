@@ -62,9 +62,32 @@ on conflict (email) do update set display_name = excluded.display_name;
 
 > O e-mail padrão do Supabase tem limite de poucos envios por hora. Para 2 pessoas é suficiente; se precisar de mais, configure um SMTP próprio em **Emails → SMTP Settings**.
 
-## 4. Configurar os secrets no GitHub e fazer o deploy
+## 4. Publicar no GitHub Pages
 
-Os valores do Supabase entram no build pelos **Secrets** do repositório (nunca vão para o código):
+Hoje o site é publicado pela branch `gh-pages` (Pages → Source: *Deploy from a branch*). Para atualizar:
+
+1. Crie o arquivo `.env.local` com as duas variáveis do Supabase (modelo em `.env.example`). Ele é ignorado pelo git.
+2. Rode:
+
+```powershell
+npm run deploy
+```
+
+O script roda os testes, gera o build com as variáveis do `.env.local` e envia para a branch `gh-pages`. Em 1 ou 2 minutos o site atualiza.
+
+> A anon key acaba dentro do JavaScript publicado (isso é normal no Supabase: ela é pública e o RLS protege os dados), mas nunca entra no código-fonte da `main`.
+
+### Opcional: deploy automático a cada push (GitHub Actions)
+
+O workflow já está pronto em `.github/workflows/deploy.yml` (fora do repositório por enquanto, porque o login do `gh` não tem a permissão `workflow`). Para ativar:
+
+```powershell
+gh auth refresh -h github.com -s workflow
+```
+
+```powershell
+git add .github; git commit -m "Deploy via GitHub Actions"; git push
+```
 
 ```powershell
 gh secret set VITE_SUPABASE_URL --repo LordDeadVader/metas-dkasa
@@ -74,15 +97,9 @@ gh secret set VITE_SUPABASE_URL --repo LordDeadVader/metas-dkasa
 gh secret set VITE_SUPABASE_ANON_KEY --repo LordDeadVader/metas-dkasa
 ```
 
-(Cada comando pede o valor. Ou pelo site: **Settings → Secrets and variables → Actions → New repository secret**.)
-
-Depois, rode o deploy de novo:
-
 ```powershell
-gh workflow run deploy.yml --repo LordDeadVader/metas-dkasa
+gh api -X PUT repos/LordDeadVader/metas-dkasa/pages -f build_type=workflow
 ```
-
-Todo `git push` na `main` faz o deploy automaticamente (testes → build → GitHub Pages). O Pages já está configurado para usar o GitHub Actions (**Settings → Pages → Source: GitHub Actions**).
 
 ## 5. IA opcional (Claude)
 
