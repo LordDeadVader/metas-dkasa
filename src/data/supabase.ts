@@ -8,8 +8,10 @@ export const supabase: SupabaseClient | null =
   url && anon
     ? createClient(url, anon, {
         auth: {
-          // PKCE: o magic link volta com ?code= (não conflita com as rotas em #/ do HashRouter)
-          flowType: 'pkce',
+          // Fluxo implícito: o link do e-mail funciona mesmo aberto em outro navegador/app
+          // (PKCE exigiria abrir no mesmo navegador que pediu o link). O token chega em #access_token
+          // e é lido antes do HashRouter montar (ver main.tsx).
+          flowType: 'implicit',
           persistSession: true,
           autoRefreshToken: true,
           detectSessionInUrl: true,

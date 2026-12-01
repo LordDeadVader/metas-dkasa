@@ -50,7 +50,7 @@ on conflict (email) do update set display_name = excluded.display_name;
    - Site URL: `https://lorddeadvader.github.io/metas-dkasa/`
    - Redirect URLs: `https://lorddeadvader.github.io/metas-dkasa/**` e `http://localhost:5173/metas-dkasa/**`
 2. **Sign In / Providers → Email**: deixe **Email** ativo. O cadastro precisa continuar permitido (a allowlist do banco bloqueia os outros e-mails).
-3. **Emails → Magic Link**: inclua o código no modelo, para entrar pelo app instalado no iPhone (o link abre no Safari, fora do app). Exemplo de corpo:
+3. **Emails → Magic link or OTP** (só editável com SMTP próprio, ver abaixo): inclua o código no modelo, para entrar pelo app instalado no iPhone (o link abre no Safari, fora do app). Exemplo de corpo:
 
    ```html
    <h2>Entrar no Metas DKasa</h2>
@@ -60,7 +60,9 @@ on conflict (email) do update set display_name = excluded.display_name;
 
    Faça o mesmo no modelo **Confirm signup** (usado no 1º acesso de cada e-mail).
 
-> O e-mail padrão do Supabase tem limite de poucos envios por hora. Para 2 pessoas é suficiente; se precisar de mais, configure um SMTP próprio em **Emails → SMTP Settings**.
+> **SMTP próprio (recomendado):** o servidor de e-mail padrão do Supabase só envia para e-mails da equipe da organização no Supabase, tem limite de poucos envios por hora e não deixa editar os modelos (sem o código de 6 dígitos). Para a Kauane receber o e-mail e para o código aparecer, configure em **Authentication → Emails → SMTP Settings**. Opção simples com Gmail: crie uma *senha de app* em https://myaccount.google.com/apppasswords (exige verificação em 2 etapas) e use host `smtp.gmail.com`, porta `465`, usuário = seu Gmail, senha = a senha de app, remetente = seu Gmail.
+>
+> Sem o código, o login funciona pelo link do e-mail em qualquer navegador. No iPhone, o link abre no Safari (fora do app instalado): use o app pelo Safari ou configure o SMTP para ter o código.
 
 ## 4. Publicar no GitHub Pages
 

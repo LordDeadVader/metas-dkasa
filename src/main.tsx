@@ -15,11 +15,21 @@ document.title = brand.appName;
 
 registerSW({ immediate: true });
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+async function start() {
+  // Volta do magic link: #access_token=... precisa ser lido pelo Supabase antes do HashRouter
+  // tratar o "#" como rota.
+  if (/access_token=|error_description=/.test(location.hash)) {
+    const { supabase } = await import('./data/supabase');
+    await supabase?.auth.getSession();
+    if (/access_token=|error_description=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+  }
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+}
+void start();
 
 // Ferramentas de depuração (só em desenvolvimento)
 if (import.meta.env.DEV) {

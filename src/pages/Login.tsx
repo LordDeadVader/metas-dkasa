@@ -60,7 +60,7 @@ export default function Login() {
               <Button type="submit" className="w-full" disabled={loading}>
                 {loading ? 'Enviando…' : 'Receber link de acesso'}
               </Button>
-              <p className="text-center text-xs text-muted">Sem senha: enviamos um link e um código para o seu e-mail.</p>
+              <p className="text-center text-xs text-muted">Sem senha: enviamos um link de acesso para o seu e-mail.</p>
             </form>
           ) : (
             <form onSubmit={verify} className="space-y-4">
@@ -68,10 +68,8 @@ export default function Login() {
                 Enviamos um e-mail para <strong>{email}</strong>.
               </p>
               <ul className="list-disc space-y-1 pl-5 text-sm text-muted">
-                <li>Toque no link do e-mail, <strong>ou</strong></li>
-                <li>
-                  digite aqui o código de 6 dígitos (recomendado no <strong>iPhone com o app instalado</strong>, porque o link abre no Safari).
-                </li>
+                <li>Toque no link do e-mail (pode demorar 1 minuto e cair no spam), <strong>ou</strong></li>
+                <li>se o e-mail trouxer um código de 6 dígitos, digite aqui.</li>
               </ul>
               <TextInput label="Código" inputMode="numeric" autoComplete="one-time-code" maxLength={10} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} error={error} placeholder="123456" className="text-center text-2xl tracking-[0.4em]" />
               <Button type="submit" className="w-full" disabled={loading || code.length < 6}>

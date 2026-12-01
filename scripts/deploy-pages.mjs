@@ -1,7 +1,7 @@
 // Publica o build na branch gh-pages (alternativa ao GitHub Actions).
 // Uso: npm run deploy   (lê VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY do .env.local, se existir)
 import { execSync } from 'node:child_process';
-import { copyFileSync, writeFileSync, rmSync } from 'node:fs';
+import { copyFileSync, writeFileSync, rmSync, existsSync, readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -9,6 +9,17 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(root, 'dist');
 const run = (cmd, cwd = root) => execSync(cmd, { cwd, stdio: 'inherit' });
 const out = (cmd) => execSync(cmd, { cwd: root }).toString().trim();
+
+const envFile = resolve(root, '.env.local');
+if (existsSync(envFile)) {
+  const env = readFileSync(envFile, 'utf8');
+  if (/VITE_SUPABASE_URL=\S+/.test(env) && !/VITE_SUPABASE_ANON_KEY=\S+/.test(env)) {
+    console.error('
+✖ Falta a VITE_SUPABASE_ANON_KEY no .env.local (Supabase > Project Settings > API Keys > anon > Copy).
+');
+    process.exit(1);
+  }
+}
 
 run('npm test');
 run('npm run build');
