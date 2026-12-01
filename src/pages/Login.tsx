@@ -61,6 +61,17 @@ export default function Login() {
                 {loading ? 'Enviando…' : 'Receber link de acesso'}
               </Button>
               <p className="text-center text-xs text-muted">Sem senha: enviamos um link de acesso para o seu e-mail.</p>
+              <Button
+                variant="ghost"
+                className="w-full"
+                onClick={() => {
+                  setError(null);
+                  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) setError('Digite seu e-mail primeiro.');
+                  else setStep('code');
+                }}
+              >
+                Já tenho um código
+              </Button>
             </form>
           ) : (
             <form onSubmit={verify} className="space-y-4">

@@ -8,6 +8,7 @@ import { useView } from '../data/view';
 import { Button, Card, MoneyInput, NumberInput, PageHeader, Segmented, Select, TagInput, TextInput } from '../components/ui';
 import { ExtraDebtField, IncomeSourcesEditor } from '../components/editors';
 import { Icon } from '../components/icons';
+import { AccessCode } from '../components/AccessCode';
 import { brand } from '../config/brand';
 import type { MainGoal } from '../data/types';
 
@@ -109,6 +110,8 @@ export default function Settings() {
           </div>
         </div>
       </Card>
+
+      {!isLocalMode && <AccessCode />}
 
       <Card title="Aparência">
         <Segmented label="Tema" value={theme} onChange={setTheme} options={[{ value: 'dark', label: '🌙 Escuro' }, { value: 'light', label: '☀️ Claro' }]} />
