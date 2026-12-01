@@ -4,7 +4,7 @@ import { Button, Sheet } from './ui';
 
 /**
  * Quem entra pelo link do e-mail cai no navegador, não no app instalado (que guarda a sessão
- * separada). Aqui geramos um código de 6 dígitos para entrar no app em "Já tenho um código".
+ * separada). Aqui geramos um código numérico para entrar no app em "Já tenho um código".
  */
 export function AppHandoff() {
   const [open, setOpen] = useState(() => sessionStorage.getItem('dkasa:from-link') === '1');

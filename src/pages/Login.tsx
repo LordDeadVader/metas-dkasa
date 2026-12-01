@@ -81,10 +81,10 @@ export default function Login() {
               <ul className="list-disc space-y-1 pl-5 text-sm text-muted">
                 <li>Toque no link do e-mail (pode demorar 1 minuto e cair no spam).</li>
                 <li>
-                  <strong>Usando o app instalado?</strong> O link abre no navegador. Lá vai aparecer um código de 6 dígitos: volte aqui e digite.
+                  <strong>Usando o app instalado?</strong> O link abre no navegador. Lá vai aparecer um código numérico: volte aqui e digite.
                 </li>
               </ul>
-              <TextInput label="Código" inputMode="numeric" autoComplete="one-time-code" maxLength={10} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} error={error} placeholder="123456" className="text-center text-2xl tracking-[0.4em]" />
+              <TextInput label="Código" inputMode="numeric" autoComplete="one-time-code" maxLength={10} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} error={error} placeholder="12345678" className="text-center text-2xl tracking-[0.25em]" />
               <Button type="submit" className="w-full" disabled={loading || code.length < 6}>
                 {loading ? 'Entrando…' : 'Entrar'}
               </Button>

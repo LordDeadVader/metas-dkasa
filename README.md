@@ -60,7 +60,7 @@ on conflict (email) do update set display_name = excluded.display_name;
 
    Faça o mesmo no modelo **Confirm signup** (usado no 1º acesso de cada e-mail).
 
-> **SMTP próprio (recomendado):** o servidor de e-mail padrão do Supabase só envia para e-mails da equipe da organização no Supabase, tem limite de poucos envios por hora e não deixa editar os modelos (sem o código de 6 dígitos). Para a Kauane receber o e-mail e para o código aparecer, configure em **Authentication → Emails → SMTP Settings**. Opção simples com Gmail: crie uma *senha de app* em https://myaccount.google.com/apppasswords (exige verificação em 2 etapas) e use host `smtp.gmail.com`, porta `465`, usuário = seu Gmail, senha = a senha de app, remetente = seu Gmail.
+> **SMTP próprio (recomendado):** o servidor de e-mail padrão do Supabase só envia para e-mails da equipe da organização no Supabase, tem limite de poucos envios por hora e não deixa editar os modelos (sem o código numérico). Para a Kauane receber o e-mail e para o código aparecer, configure em **Authentication → Emails → SMTP Settings**. Opção simples com Gmail: crie uma *senha de app* em https://myaccount.google.com/apppasswords (exige verificação em 2 etapas) e use host `smtp.gmail.com`, porta `465`, usuário = seu Gmail, senha = a senha de app, remetente = seu Gmail.
 >
 > Sem o código, o login funciona pelo link do e-mail em qualquer navegador. No iPhone, o link abre no Safari (fora do app instalado): use o app pelo Safari ou configure o SMTP para ter o código.
 
@@ -105,7 +105,7 @@ gh api -X PUT repos/LordDeadVader/metas-dkasa/pages -f build_type=workflow
 
 ### Acesso sem depender do e-mail
 
-Quem já está logado pode ir em **Configurações → Acesso sem depender do e-mail** e gerar um código de 6 dígitos (e um link) para a outra pessoa ou para si mesmo, e mandar pelo WhatsApp. Na tela de login, a pessoa digita o e-mail, toca em **Já tenho um código** e digita o código. Isso usa a Edge Function `access-code` (a chave administrativa fica só no servidor):
+Quem já está logado pode ir em **Configurações → Acesso sem depender do e-mail** e gerar um código numérico (e um link) para a outra pessoa ou para si mesmo, e mandar pelo WhatsApp. Na tela de login, a pessoa digita o e-mail, toca em **Já tenho um código** e digita o código. Isso usa a Edge Function `access-code` (a chave administrativa fica só no servidor):
 
 ```powershell
 npx supabase functions deploy access-code --project-ref SEU_PROJECT_REF
@@ -134,7 +134,7 @@ npx supabase secrets set ANTHROPIC_API_KEY=sk-ant-SUA-CHAVE --project-ref SEU_PR
 
 - **Android (Chrome):** abra o link, toque em **Instalar app** no Início (ou menu ⋮ → **Instalar app**).
 - **iPhone (Safari):** abra o link no Safari → botão **Compartilhar** → **Adicionar à Tela de Início**. A tela **Mais → Instalar app** mostra o passo a passo.
-- No 1º acesso pelo app instalado no iPhone, digite o **código de 6 dígitos** do e-mail.
+- No 1º acesso pelo app instalado no iPhone, digite o **código numérico** do e-mail.
 
 ---
 
@@ -199,7 +199,7 @@ supabase/
 ## Checklist para testar no celular
 
 - [ ] Abrir o link no celular e ver a tela de login
-- [ ] Entrar com o e-mail do Davi (link ou código de 6 dígitos)
+- [ ] Entrar com o e-mail do Davi (link ou código)
 - [ ] Testar um e-mail fora da lista e ver a mensagem de acesso negado
 - [ ] Preencher o cadastro guiado (ou pular e completar em Configurações)
 - [ ] Instalar o app (Android: botão Instalar · iPhone: Compartilhar → Adicionar à Tela de Início)
