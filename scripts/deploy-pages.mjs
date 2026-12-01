@@ -14,9 +14,7 @@ const envFile = resolve(root, '.env.local');
 if (existsSync(envFile)) {
   const env = readFileSync(envFile, 'utf8');
   if (/VITE_SUPABASE_URL=\S+/.test(env) && !/VITE_SUPABASE_ANON_KEY=\S+/.test(env)) {
-    console.error('
-✖ Falta a VITE_SUPABASE_ANON_KEY no .env.local (Supabase > Project Settings > API Keys > anon > Copy).
-');
+    console.error('\n✖ Falta a VITE_SUPABASE_ANON_KEY no .env.local (Supabase > Project Settings > API Keys > anon > Copy).\n');
     process.exit(1);
   }
 }
