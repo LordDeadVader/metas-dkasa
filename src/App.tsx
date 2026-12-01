@@ -9,6 +9,7 @@ import Layout from './components/Layout';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import { Button } from './components/ui';
+import { AppHandoff } from './components/AppHandoff';
 
 const Debts = lazy(() => import('./modules/debts/DebtsPage'));
 const Leaks = lazy(() => import('./modules/leaks/LeaksPage'));
@@ -124,6 +125,7 @@ export default function App() {
   return (
     <HashRouter>
       <AuthGate>
+        <AppHandoff />
         <OnboardingGate>
           <Suspense fallback={<Splash />}>
             <Routes>

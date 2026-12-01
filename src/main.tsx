@@ -19,6 +19,9 @@ async function start() {
   // Volta do magic link: #access_token=... precisa ser lido pelo Supabase antes do HashRouter
   // tratar o "#" como rota.
   if (/access_token=|error_description=/.test(location.hash)) {
+    // Entrou pelo link do e-mail fora do app instalado: oferece um código para entrar no app
+    const standalone = matchMedia('(display-mode: standalone)').matches || (navigator as unknown as { standalone?: boolean }).standalone === true;
+    if (/access_token=/.test(location.hash) && !standalone) sessionStorage.setItem('dkasa:from-link', '1');
     const { supabase } = await import('./data/supabase');
     await supabase?.auth.getSession();
     if (/access_token=|error_description=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
