@@ -103,6 +103,14 @@ gh secret set VITE_SUPABASE_ANON_KEY --repo LordDeadVader/metas-dkasa
 gh api -X PUT repos/LordDeadVader/metas-dkasa/pages -f build_type=workflow
 ```
 
+### Acesso sem depender do e-mail
+
+Quem já está logado pode ir em **Configurações → Acesso sem depender do e-mail** e gerar um código de 6 dígitos (e um link) para a outra pessoa ou para si mesmo, e mandar pelo WhatsApp. Na tela de login, a pessoa digita o e-mail, toca em **Já tenho um código** e digita o código. Isso usa a Edge Function `access-code` (a chave administrativa fica só no servidor):
+
+```powershell
+npx supabase functions deploy access-code --project-ref SEU_PROJECT_REF
+```
+
 ## 5. IA opcional (Claude)
 
 O botão **"Analisar com IA"** só aparece quando a Edge Function está publicada com a chave. Sem ela, o app continua 100% funcional e o botão **"Copiar prompt com meus dados"** monta o prompt para colar no Claude.
