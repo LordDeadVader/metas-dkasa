@@ -130,6 +130,10 @@ export function applyRemote<T extends TableName>(table: T, rows: Tables[T][], re
     }
     for (const r of rows) {
       if (pending.has(r.id)) continue; // a alteração local vence (vai ser enviada)
+      // eco atrasado de uma versão anterior (ex.: enquanto se digita): mantém a local, mais nova
+      const local = next[r.id] as { updated_at?: string } | undefined;
+      const remoteAt = (r as { updated_at?: string }).updated_at;
+      if (local?.updated_at && remoteAt && new Date(remoteAt).getTime() < new Date(local.updated_at).getTime()) continue;
       next[r.id] = normalizeRow(r);
     }
     return { tables: { ...s.tables, [table]: next } };

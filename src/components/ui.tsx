@@ -322,24 +322,33 @@ export function CheckItem({ checked, onChange, children, sub }: { checked: boole
 
 export function Sheet({ open, onClose, title, children, footer }: { open: boolean; onClose: () => void; title: string; children: ReactNode; footer?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  // onClose costuma ser uma função nova a cada render: guardamos numa ref para o efeito
+  // abaixo rodar só ao abrir/fechar (senão o foco "pulava" a cada tecla e o teclado do celular sumia).
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   useEffect(() => {
     if (!open) return;
     const prev = document.activeElement as HTMLElement | null;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onCloseRef.current();
     document.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
-    setTimeout(() => ref.current?.querySelector<HTMLElement>('input,select,textarea,button')?.focus(), 50);
+    const t = setTimeout(() => {
+      const root = ref.current;
+      if (!root || root.contains(document.activeElement)) return;
+      (root.querySelector<HTMLElement>('input,select,textarea') ?? root).focus();
+    }, 50);
     return () => {
+      clearTimeout(t);
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
       prev?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open]);
   if (!open) return null;
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="presentation">
       <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px]" onClick={onClose} />
-      <div ref={ref} role="dialog" aria-modal="true" aria-label={title} className="safe-bottom relative flex max-h-[92dvh] w-full max-w-lg flex-col rounded-t-3xl border border-line bg-surface shadow-2xl animate-in sm:rounded-3xl">
+      <div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title} className="safe-bottom relative flex max-h-[92dvh] w-full max-w-lg flex-col rounded-t-3xl border border-line bg-surface shadow-2xl animate-in sm:rounded-3xl">
         <div className="flex items-center justify-between border-b border-line px-4 py-2">
           <h2 className="text-lg font-semibold">{title}</h2>
           <IconButton label="Fechar" onClick={onClose}>
